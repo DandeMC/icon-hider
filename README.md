@@ -46,6 +46,29 @@ Positionen in der Leiste. Wo ein Icon steht, spielt keine Rolle.
 - Die App muss aus **/Applications** laufen. Sonst versteckt macOS auch ihren eigenen Knopf;
   Icon Hider verweigert das Verstecken dann.
 
+## Fertige App herunterladen
+
+Unter [Releases](https://github.com/DandeMC/icon-hider/releases) liegt die fertige App als Zip.
+
+1. Zip herunterladen und doppelklicken.
+2. `IconHider.app` nach **/Applications** ziehen.
+3. Öffnen. Die App ist nicht von Apple beglaubigt, darum blockiert macOS sie beim ersten Mal:
+   Systemeinstellungen › Datenschutz & Sicherheit › ganz unten „Dennoch öffnen“ und bestätigen.
+   Oder im Terminal:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/IconHider.app
+   ```
+
+4. Rechtsklick auf den Pfeil › Einstellungen › Bedienungshilfen „Freigeben …“.
+
+Neue Version hochladen (baut, packt, prüft die Signatur und lädt das Zip zum Release
+„v<Version>“ aus `Resources/Info.plist`; gibt es das Release schon, wird die App ersetzt):
+
+```bash
+scripts/release.sh
+```
+
 ## Bauen und installieren
 
 ```bash
@@ -221,6 +244,7 @@ Resources/
   AppIcon.icon/            App-Symbol (Icon Composer)
 scripts/
   build.sh                 bauen, Symbol übersetzen, signieren, installieren
+  release.sh               bauen, packen und als GitHub-Release hochladen
   create-signing-cert.sh   lokales Signatur-Zertifikat anlegen oder entfernen
   make-icon.swift          Ebenen des App-Symbols zeichnen
 ```
