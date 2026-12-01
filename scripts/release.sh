@@ -21,7 +21,8 @@ ZIP="$BUILD_DIR/IconHider-$VERSION.zip"
 echo "==> Packe $ZIP"
 codesign --verify --deep --strict "$APP"
 rm -f "$ZIP"
-ditto -c -k --keepParent "$APP" "$ZIP"
+# Ohne Mac-Zusatzdaten (._-Dateien mit erweiterten Attributen) packen; die Signatur hängt nicht daran.
+ditto -c -k --norsrc --noextattr --keepParent "$APP" "$ZIP"
 echo "    $(du -h "$ZIP" | cut -f1)"
 
 if [[ "${1:-}" == "--dry-run" ]]; then
