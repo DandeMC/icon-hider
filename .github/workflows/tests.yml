@@ -1,0 +1,49 @@
+# Baut Icon Hider und führt die Tests aus – bei jedem Push auf main, bei Pull Requests
+# und auf Knopfdruck (Actions › Tests › Run workflow). Läuft auf macOS 27 mit Xcode 27.2.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Bauen und testen
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Quellcode holen
+        uses: actions/checkout@v7
+
+      - name: Xcode 27.2 wählen
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
+
+      - name: Versionen
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Alle Teile bauen
+        run: swift build
+
+      - name: Tests
+        run: swift test
+
+      - name: App-Paket bauen (Release, App-Symbol, Signatur)
+        run: scripts/build.sh
+
+      - name: App-Paket prüfen
+        run: |
+          APP="$HOME/Library/Caches/IconHider/build/IconHider.app"
+          codesign --verify --deep --strict "$APP"
+          test -f "$APP/Contents/Resources/Assets.car"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist"

@@ -1,5 +1,7 @@
 # Icon Hider
 
+[![Tests](https://github.com/DandeMC/icon-hider/actions/workflows/tests.yml/badge.svg)](https://github.com/DandeMC/icon-hider/actions/workflows/tests.yml)
+
 Versteckt Menüleisten-Icons auf **macOS 27** – mit einer festen Liste pro App statt
 Positionen in der Leiste. Wo ein Icon steht, spielt keine Rolle.
 
@@ -84,6 +86,9 @@ Tests (Kernlogik, 62 Tests):
 ```bash
 swift test --scratch-path ~/Library/Caches/IconHider/build
 ```
+
+Auf GitHub laufen Bauen, Tests und das komplette App-Paket bei jedem Push automatisch auf
+macOS 27 mit Xcode 27.2 (`.github/workflows/tests.yml`); das Abzeichen oben zeigt das Ergebnis.
 
 Prüfen, ob macOS den Prüfungsmodus von dieser App annimmt (erlaubt alle Apps, versteckt also
 nichts absichtlich, und hebt nach einer Sekunde wieder auf):
